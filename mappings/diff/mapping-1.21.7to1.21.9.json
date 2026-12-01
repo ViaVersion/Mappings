@@ -7,5 +7,36 @@
   },
   "blocks": {
     "chain": "iron_chain"
+  },
+  "tags": {
+    "block": {
+      "incorrect_for_copper_tool": [
+        "obsidian",
+        "crying_obsidian",
+        "netherite_block",
+        "respawn_anchor",
+        "ancient_debris",
+        "diamond_block",
+        "diamond_ore",
+        "deepslate_diamond_ore",
+        "emerald_ore",
+        "deepslate_emerald_ore",
+        "emerald_block",
+        "gold_block",
+        "raw_gold_block",
+        "gold_ore",
+        "deepslate_gold_ore",
+        "redstone_ore",
+        "deepslate_redstone_ore"
+      ]
+    },
+    "item": {
+      "copper_tool_materials": [
+        "copper_ingot"
+      ],
+      "repairs_copper_armor": [
+        "copper_ingot"
+      ]
+    }
   }
 }

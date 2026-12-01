@@ -1,0 +1,10 @@
+{
+  "tags": {
+    "entity_type": {
+      "can_wear_nautilus_armor": [
+        "nautilus",
+        "zombie_nautilus"
+      ]
+    }
+  }
+}
