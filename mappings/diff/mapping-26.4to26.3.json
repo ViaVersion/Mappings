@@ -140,7 +140,7 @@
     "music_disc_flurry": 1021
   },
   "menus": {
-    "jukebox": ""
+    "jukebox": "generic_9x3"
   },
   "mob_effects": {
     "freezing": ""
