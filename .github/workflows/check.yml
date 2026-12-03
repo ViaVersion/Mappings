@@ -20,7 +20,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v7.0.0
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.14.x'
 
@@ -28,10 +28,10 @@ jobs:
         run: pip install -r requirements.txt && python download_server.py
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6.3.0
+        uses: gradle/actions/setup-gradle@v6.4.1
   
       - name: Set up JDK 25
-        uses: actions/setup-java@v6.0.0
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: 'temurin'
           java-version: 25

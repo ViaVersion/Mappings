@@ -9,10 +9,10 @@ repositories {
 }
 
 dependencies {
-    api("com.google.code.gson:gson:2.14.0")
-    api("com.viaversion:nbt:5.3.0")
-    api("it.unimi.dsi:fastutil:8.5.18")
-    api("ch.qos.logback:logback-classic:1.6.3")
+    api("com.google.code.gson:gson:2.15.0")
+    api("com.viaversion:nbt:5.4.2")
+    api("it.unimi.dsi:fastutil:8.5.19")
+    api("ch.qos.logback:logback-classic:1.6.8")
     compileOnly("org.jetbrains:annotations:26.1.0")
     // Uncomment to manually run mappings gen in ide
     // compileOnly(files("server.jar"))
