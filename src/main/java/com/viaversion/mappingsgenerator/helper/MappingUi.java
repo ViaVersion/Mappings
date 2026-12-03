@@ -65,7 +65,8 @@ public final class MappingUi {
         "attributes",
         "recipe_serializers",
         "slot_displays",
-        "data_component_type"
+        "data_component_type",
+        "fluids"
     };
 
     private static final String[] BLOCKER_SECTIONS = {"blockstates", "items", "entities", "sounds"};

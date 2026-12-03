@@ -18,6 +18,10 @@
     "resource_or_tag_key": "resource_or_tag",
     "resource_key": "resource"
   },
+  "fluids": {
+    "flowing_water": "water",
+    "flowing_lava": "lava"
+  },
   "tags": {
     "fluid": {
       "swimmable": [

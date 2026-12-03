@@ -43669,5 +43669,10 @@
     "gameplay/creature_world_gen_spawn_probability",
     "gameplay/villager_activity",
     "gameplay/baby_villager_activity"
+  ],
+  "fluids": [
+    "empty",
+    "water",
+    "lava"
   ]
 }

@@ -172,6 +172,7 @@ public final class MappingsGenerator {
         addArray(viaMappings, registries, "minecraft:slot_display", "slot_displays");
         addArray(viaMappings, registries, "minecraft:data_component_type", "data_component_type");
         addArray(viaMappings, registries, "minecraft:environment_attribute", "environment_attribute");
+        addArray(viaMappings, registries, "minecraft:fluid", "fluids");
 
         // Save
         new File("mappings").mkdir();

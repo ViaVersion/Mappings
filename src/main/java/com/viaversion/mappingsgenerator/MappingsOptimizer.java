@@ -208,6 +208,7 @@ public final class MappingsOptimizer {
         mappings(false, "recipe_serializers");
         mappings(false, "slot_displays");
         mappings(false, "data_component_type");
+        mappings(false, "fluids");
 
         if (diffObject != null) {
             customModelData();
