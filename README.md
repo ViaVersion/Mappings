@@ -89,7 +89,7 @@ Each mapping file contains a `version` int tag with the format version, currentl
 
 > *Note: Format version 1 (which used uncompressed int array tags and a `v` tag) was superseded in ViaVersion 5.x by version 2 to reduce file size. See the README in older git commits for the v1 spec.*
 
-Mappings for blockstates, blocks, items, menus, sounds, blockentities, enchantments, paintings, entities, particles, argumenttypes, statistics, attributes, recipe_serializers, slot_displays, data_component_type, and fluids are stored as compound tags:
+Mappings for blockstates, blocks, items, menus, sounds, blockentities, enchantments, paintings, entities, particles, argumenttypes, statistics, attributes, recipe_serializers, slot_displays, data_component_type, fluids, mob_effects, and potions are stored as compound tags:
 
 * `id` (byte tag) Storage strategy ID (0–3)
 * `size` (int tag) Total entries in unmapped registry

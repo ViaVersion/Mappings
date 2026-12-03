@@ -173,6 +173,8 @@ public final class MappingsGenerator {
         addArray(viaMappings, registries, "minecraft:data_component_type", "data_component_type");
         addArray(viaMappings, registries, "minecraft:environment_attribute", "environment_attribute");
         addArray(viaMappings, registries, "minecraft:fluid", "fluids");
+        addArray(viaMappings, registries, "minecraft:mob_effect", "mob_effects");
+        addArray(viaMappings, registries, "minecraft:potion", "potions");
 
         // Save
         new File("mappings").mkdir();

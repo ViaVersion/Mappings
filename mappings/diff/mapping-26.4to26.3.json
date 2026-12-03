@@ -142,6 +142,13 @@
   "menus": {
     "jukebox": ""
   },
+  "mob_effects": {
+    "freezing": ""
+  },
+  "potions": {
+    "freezing": "",
+    "long_freezing": ""
+  },
   "argumenttypes": {
     "bool": "brigadier:bool",
     "double": "brigadier:double",

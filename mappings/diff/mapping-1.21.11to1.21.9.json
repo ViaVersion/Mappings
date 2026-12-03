@@ -86,6 +86,9 @@
     "camel_husk": "camel",
     "parched": "skeleton"
   },
+  "mob_effects": {
+    "breath_of_the_nautilus": ""
+  },
   "data_component_type": {
     "use_effects": "",
     "minimum_attack_charge": "",

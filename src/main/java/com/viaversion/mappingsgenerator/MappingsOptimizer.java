@@ -209,6 +209,8 @@ public final class MappingsOptimizer {
         mappings(false, "slot_displays");
         mappings(false, "data_component_type");
         mappings(false, "fluids");
+        mappings(false, "mob_effects");
+        mappings(false, "potions");
 
         if (diffObject != null) {
             customModelData();
