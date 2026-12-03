@@ -21,8 +21,7 @@
   "tags": {
     "fluid": {
       "swimmable": [
-        1,
-        2
+        1
       ]
     },
     "block": {
@@ -31,42 +30,8 @@
         "brittle_ice",
         "frosted_ice"
       ],
-      "wall_side_shape_override": [
-        "honey_block"
-      ],
       "triggers_ambient_ice_block_sounds": [
         "ice"
-      ],
-      "triggers_ambient_ice_crystal_sounds": [
-        "packed_ice"
-      ]
-    },
-    "entity_type": {
-      "does_not_break_brittle_ice": [
-        "frostbite",
-        "stray"
-      ],
-      "immune_to_freezing": [
-        "polar_bear",
-        "snow_golem",
-        "skeleton",
-        "stray",
-        "wither_skeleton",
-        "skeleton_horse",
-        "bogged",
-        "parched",
-        "zombie_horse",
-        "camel_husk",
-        "zombie",
-        "zombie_villager",
-        "zombified_piglin",
-        "zoglin",
-        "drowned",
-        "husk",
-        "zombie_nautilus",
-        "frostbite",
-        "wither",
-        "phantom"
       ]
     }
   }
