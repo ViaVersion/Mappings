@@ -11,6 +11,11 @@
         "sand",
         "red_sand"
       ]
+    },
+    "entity_type": {
+      "can_equip_harness": [
+        "happy_ghast"
+      ]
     }
   }
 }
