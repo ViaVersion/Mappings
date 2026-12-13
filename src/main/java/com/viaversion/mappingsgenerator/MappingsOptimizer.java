@@ -95,6 +95,7 @@ public final class MappingsOptimizer {
         "tags",
         "attributes"
     );
+    private static final Set<String> WRITE_ADDED_ENTRIES = Set.of("mob_effects", "potions");
     private final Set<String> ignoreMissing = new HashSet<>(Arrays.asList("blocks", "statistics"));
     private final CompoundTag output = new CompoundTag();
     private final RunContext runContext;
@@ -417,7 +418,8 @@ public final class MappingsOptimizer {
         final MaterialSwaps swaps = ignoreMissing.contains(key) ? null : materialSwaps;
         final DiffMapper mapper = new DiffMapper(MappingsLoader.arrayToMap(mappedIdentifiers), diffIdentifiers, swaps);
         final MappingsResult result = MappingsLoader.map(unmappedIdentifiers, mapper, shouldWarn(key));
-        serialize(result, output, key, alwaysWriteIdentity);
+        final boolean addedEntries = WRITE_ADDED_ENTRIES.contains(key) && unmappedIdentifiers.size() != mappedIdentifiers.size();
+        serialize(result, output, key, alwaysWriteIdentity || addedEntries);
         logMaterialSwaps(key, mapper.swappedEntries());
         if (key.equals("blockstates")) {
             swappedBlocks.addAll(mapper.swappedEntries().keySet());
