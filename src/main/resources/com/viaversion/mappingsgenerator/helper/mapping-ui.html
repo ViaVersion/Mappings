@@ -16,6 +16,11 @@
       --danger: #b42318;
       --ok: #067647;
       --code: #eef2f6;
+      --radius: 4px;
+      --gap: 6px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ok-tint: color-mix(in srgb, var(--ok) 8%, var(--panel));
+      --accent-tint: color-mix(in srgb, var(--accent) 10%, var(--panel));
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -40,8 +45,8 @@
     header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 10px 20px;
       padding: 12px 16px;
       border-bottom: 1px solid var(--line);
       background: var(--panel);
@@ -50,28 +55,72 @@
       margin: 0;
       font-size: 16px;
       font-weight: 650;
+      flex-shrink: 0;
     }
     .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      min-width: 0;
+      flex: 1 1 560px;
+    }
+    .header-mapping {
       display: grid;
-      grid-template-columns: minmax(260px, 360px) repeat(4, auto) minmax(220px, 1fr);
-      align-items: end;
+      gap: 4px;
+      min-width: 0;
+      flex: 0 1 auto;
+    }
+    .header-mapping-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
       min-width: 0;
     }
-    .header-controls label {
-      margin: 0 0 3px;
-    }
-    .header-controls select {
+    .header-mapping select {
+      width: auto;
+      min-width: 240px;
+      max-width: 100%;
       padding: 5px 7px;
     }
-    .header-controls button {
+    .header-controls label {
+      margin: 0;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-actions button {
       white-space: nowrap;
+    }
+    .version-path {
+      font-size: 12px;
+      overflow-wrap: anywhere;
     }
     .version-path.backwards {
       color: var(--danger);
     }
     .backwards-option {
       color: var(--danger);
+    }
+    header :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
     main {
       display: grid;
@@ -85,7 +134,7 @@
       border: 1px solid var(--line);
       background: var(--panel);
       border-radius: 6px;
-      overflow: hidden;
+      overflow: clip;
     }
     .section-head {
       display: flex;
@@ -150,21 +199,31 @@
     }
     .list {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
       gap: 5px;
       max-height: calc(100vh - 186px);
-      overflow: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
       padding-right: 4px;
     }
     .entry {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
       gap: 2px;
       padding: 6px 7px;
       border: 1px solid var(--line);
-      border-radius: 4px;
+      border-radius: var(--radius);
       cursor: pointer;
     }
     .entry:hover {
       border-color: var(--accent);
+    }
+    .entry.selected {
+      border-color: var(--accent);
+      background: var(--accent-tint);
+      box-shadow: inset 3px 0 0 var(--accent);
     }
     .entry.empty-mapping {
       border-color: var(--danger);
@@ -172,13 +231,17 @@
     .entry.empty-mapping code, .entry.empty-mapping .muted {
       color: var(--danger);
     }
-    .entry code, pre, .chip {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    code, pre, .chip {
+      font-family: var(--mono);
     }
     .entry code {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+    .entry .muted {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     .chips {
       display: flex;
@@ -365,6 +428,228 @@
       border-color: var(--danger);
       color: var(--danger);
     }
+    .box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 7px 8px;
+      min-width: 0;
+    }
+    .box.muted-bg {
+      background: var(--code);
+    }
+    .stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
+      gap: var(--gap);
+    }
+    .stack-sm {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
+      gap: 4px;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--gap);
+      min-width: 0;
+    }
+    .bar.bar-top {
+      align-items: flex-start;
+    }
+    .inline {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--gap);
+      flex-shrink: 0;
+    }
+    .inline label, .inline select {
+      width: auto;
+      margin: 0;
+      white-space: nowrap;
+    }
+    .grow {
+      flex: 1 1 160px;
+      min-width: 120px;
+      width: auto;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--gap);
+      align-items: center;
+    }
+    .field-row.two-actions {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+    }
+    .field-row.two-fields {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      align-items: end;
+    }
+    .item-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: var(--gap);
+      min-width: 0;
+    }
+    .item-row.align-top {
+      align-items: start;
+    }
+    .wrap-id {
+      min-width: 0;
+      flex: 1;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-overflow: clip;
+    }
+    .truncate {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .scroll-sm {
+      max-height: 300px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    #soundCandidates > .box {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 54px;
+    }
+    .sticky-card {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--panel);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+    .disclosure {
+      margin-top: 4px;
+      font-size: 12px;
+    }
+    .disclosure summary {
+      cursor: pointer;
+      color: var(--muted);
+      user-select: none;
+    }
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1px 6px;
+      background: var(--code);
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .tone-ok {
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .tone-accent {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tone-danger {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .box.tone-ok, .box.tone-accent, .entry.tone-accent {
+      color: inherit;
+    }
+    .box.tone-ok.tinted {
+      background: var(--ok-tint);
+    }
+    .box.tone-accent.tinted {
+      background: var(--accent-tint);
+    }
+    .play-button {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      font-size: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .play-button > * {
+      position: relative;
+      z-index: 1;
+    }
+    .play-button.is-playing {
+      border-color: var(--accent);
+    }
+    .play-button.is-playing::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: color-mix(in srgb, var(--accent) 28%, transparent);
+      animation: play-fill var(--play-duration, 400ms) linear forwards;
+    }
+    @keyframes play-fill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .is-playing-row {
+      border-color: var(--accent) !important;
+      box-shadow: inset 2px 0 0 var(--accent);
+    }
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border: 1px solid var(--line);
+      border-bottom-width: 2px;
+      border-radius: var(--radius);
+      background: var(--code);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1;
+    }
+    @media (min-width: 1101px) {
+      main > section:first-child,
+      main > section:last-child {
+        display: flex;
+        flex-direction: column;
+        max-height: calc(100vh - 24px);
+        position: sticky;
+        top: 12px;
+      }
+      main > section:last-child {
+        align-self: start;
+      }
+      main > section:first-child > .body,
+      main > section:last-child > .body {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        flex: 1;
+      }
+      main > section:first-child .list {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+      }
+      main > section:last-child pre {
+        flex: 0 1 auto;
+        min-height: 0;
+        max-height: none;
+      }
+    }
     @media (max-width: 1100px) {
       main {
         grid-template-columns: 1fr;
@@ -379,15 +664,20 @@
   <header>
     <h1>Blockstate Mapping UI</h1>
     <div class="header-controls">
-      <div>
+      <div class="header-mapping" role="group" aria-label="Version mapping">
         <label for="mappingPair">Version mapping</label>
-        <select id="mappingPair"></select>
+        <div class="header-mapping-row">
+          <select id="mappingPair" aria-describedby="version"></select>
+          <label class="chip"><input id="showBackwards" type="checkbox" checked aria-controls="mappingPair"> show backwards</label>
+        </div>
+        <div class="muted version-path" id="version"></div>
+        <span class="sr-only" id="mappingPairStatus" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
-      <label class="chip"><input id="showBackwards" type="checkbox" checked> show backwards</label>
-      <button id="regenerateNbtButton" type="button">Regenerate NBT</button>
-      <button id="moveOutputButton" type="button">Move selected NBT</button>
-      <button id="moveIdentifiersButton" type="button">Move identifiers</button>
-      <div class="muted version-path" id="version"></div>
+      <div class="header-actions" role="group" aria-label="Output actions">
+        <button id="regenerateNbtButton" type="button">Regenerate NBT</button>
+        <button id="moveOutputButton" type="button">Move selected NBT</button>
+        <button id="moveIdentifiersButton" type="button">Move identifiers</button>
+      </div>
     </div>
   </header>
   <div id="errorBox" class="hidden">
@@ -396,6 +686,7 @@
   </div>
   <nav class="tabs">
     <button class="tab-button active" data-tab="blockstates" type="button">Blockstates</button>
+    <button class="tab-button" data-tab="sounds" type="button">Sounds</button>
     <button class="tab-button" data-tab="simple" type="button">Mappings</button>
     <button class="tab-button" data-tab="names" type="button">Names</button>
   </nav>
@@ -406,6 +697,13 @@
         <span class="muted" id="diffCount"></span>
       </div>
       <div class="body">
+        <div id="soundControls" class="row hidden">
+          <div class="bar" style="justify-content: flex-start; margin-bottom: 6px;">
+            <label class="chip"><input id="soundUnresolvedOnly" type="checkbox"> Unmapped only</label>
+            <label class="chip"><input id="soundGroupFamilies" type="checkbox" checked> Group by family</label>
+          </div>
+          <div id="soundAssetNotice" class="muted hidden" style="margin-bottom: 6px;"></div>
+        </div>
         <div id="simpleControls" class="row hidden">
           <label>Mapping types</label>
           <div id="simpleSections" class="mapping-types"></div>
@@ -425,6 +723,21 @@
           <input id="search" placeholder="note_block, creaking_heart, pale_moss">
         </div>
         <div class="list" id="diffList"></div>
+        <details id="soundAssetDetails" class="disclosure hidden" style="margin-top: 6px;">
+          <summary id="soundAssetSummary">Audio versions</summary>
+          <div class="field-row two-fields" style="margin-top: 6px;">
+            <div>
+              <label for="soundFromAsset">Source version</label>
+              <input id="soundFromAsset" list="soundAssetVersions" placeholder="auto">
+            </div>
+            <div>
+              <label for="soundToAsset">Target version</label>
+              <input id="soundToAsset" list="soundAssetVersions" placeholder="auto">
+            </div>
+            <button id="soundReloadAssetsButton" type="button">Reload</button>
+          </div>
+          <datalist id="soundAssetVersions"></datalist>
+        </details>
       </div>
     </section>
 
@@ -432,14 +745,14 @@
       <div class="section-head">Rule</div>
       <div class="body">
         <div id="blockRule">
-          <div class="grid" id="blockGrid">
-            <div class="row">
+          <div class="box sticky-card grid row" id="blockGrid">
+            <div>
               <label for="sourceBlock">Source block</label>
               <input id="sourceBlock" list="sourceBlocks" placeholder="note_block">
               <datalist id="sourceBlocks"></datalist>
               <datalist id="sourceProperties"></datalist>
             </div>
-            <div class="row">
+            <div>
               <label for="targetBlock">Target block</label>
               <input id="targetBlock" list="targetBlocks" placeholder="note_block">
               <datalist id="targetBlocks"></datalist>
@@ -551,6 +864,66 @@
           </div>
         </div>
 
+        <div id="soundRule" class="hidden">
+          <div class="box sticky-card stack-sm row" id="soundSourceCard">
+            <div class="stack-sm">
+              <label for="soundSource">Source sound</label>
+              <div class="field-row two-actions">
+                <input id="soundSource" list="soundSourceKeys" placeholder="block.ice_crystal.break">
+                <button id="soundSourcePlay" class="play-button" type="button" aria-label="Play source sound, 1 key">
+                  <span>▶ Play</span>
+                  <kbd class="kbd" aria-hidden="true">1</kbd>
+                </button>
+                <button id="soundEmptyButton" type="button" aria-label="Leave silent, S key">
+                  <span>Leave silent</span>
+                  <kbd class="kbd" aria-hidden="true">S</kbd>
+                </button>
+              </div>
+              <datalist id="soundSourceKeys"></datalist>
+            </div>
+            <div id="soundSourceSubtitle" class="muted">Select a sound to inspect its subtitle and clips.</div>
+            <details id="soundSourceClips" class="disclosure hidden">
+              <summary id="soundSourceClipsSummary">Clips</summary>
+              <div id="soundSourceVariants" class="chips" style="margin-top: 6px;"></div>
+            </details>
+          </div>
+
+          <input id="soundTarget" type="hidden">
+          <datalist id="soundTargetKeys"></datalist>
+          <div class="row stack-sm">
+            <label style="margin: 0;">Compare shortlist</label>
+            <div id="soundDecisionBar" class="box bar muted-bg">
+              <span id="soundDecisionText" class="muted">Choose a replacement below or click Leave silent.</span>
+              <button id="soundRevertButton" class="hidden" type="button">Revert</button>
+            </div>
+            <div class="field-row">
+              <input id="soundShortlistInput" list="soundTargetKeys" placeholder="Add target sound to compare">
+              <button id="soundShortlistAdd" type="button">+ Compare</button>
+            </div>
+            <div id="soundShortlist" class="stack"></div>
+          </div>
+
+          <div class="row stack-sm">
+            <div class="bar">
+              <label style="margin: 0;">Suggested replacements</label>
+              <span id="soundCandidatesCount" class="muted" role="status" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <div class="bar">
+              <input id="soundCandidateSearch" class="grow" placeholder="Filter sounds or subtitles">
+              <label class="chip"><input id="soundSameAction" type="checkbox" checked> Same action</label>
+              <div class="inline">
+                <label for="soundSubtitleFilter">Filter</label>
+                <select id="soundSubtitleFilter">
+                  <option value="all">All subtitles</option>
+                  <option value="safe">Safe subtitles</option>
+                  <option value="none">No subtitle only</option>
+                </select>
+              </div>
+            </div>
+            <div id="soundCandidates" class="stack scroll-sm"></div>
+          </div>
+        </div>
+
         <div class="actions">
           <button id="previewButton" class="primary">Preview</button>
           <button id="clearButton">Clear</button>
@@ -569,12 +942,14 @@
         <div class="row actions">
           <button id="applyButton" class="primary">Apply to diff</button>
           <button id="undoButton" type="button" disabled>Undo</button>
+          <button id="clearPreviewButton" class="hidden" type="button" disabled>Clear preview</button>
         </div>
         <pre id="preview">{}</pre>
       </div>
     </section>
   </main>
 
+  <script src="/sound-mapper.js"></script>
   <script>
     const state = {
       activeTab: 'blockstates',
@@ -593,6 +968,8 @@
       simpleMappings: {},
       simpleSection: '',
       nameMappings: {},
+      // TODO: Generalize staged preview batching across Blockstates, Mappings, and Names once Blockstates can reload existing rules into the form.
+      stagedEntries: new Map(),
       previewEntries: {},
       previewItemEntries: {}
     };
@@ -780,61 +1157,11 @@
       return suggestions;
     }
 
-    function commonPrefixLength(left, right) {
-      const max = Math.min(left.length, right.length);
-      let i = 0;
-      while (i < max && left[i] === right[i]) i++;
-      return i;
-    }
-
-    function commonSuffixLength(left, right, maxLength) {
-      const max = Math.min(left.length, right.length, maxLength);
-      let i = 0;
-      while (i < max && left[left.length - 1 - i] === right[right.length - 1 - i]) i++;
-      return i;
-    }
-
-    function soundSuggestions() {
-      const mapping = currentSimpleMapping();
-      const targets = mapping.target || [];
-      const suggestions = new Map();
-      for (const entry of mapping.entries || []) {
-        if (entry.value) continue;
-        const key = entry.key;
-        let best = '';
-        let bestScore = 0;
-        for (const target of targets) {
-          const prefix = commonPrefixLength(key, target);
-          const suffix = commonSuffixLength(key, target, Math.min(key.length, target.length) - prefix);
-          const score = prefix * 2 + suffix;
-          if (score > bestScore || (score === bestScore && best && target.length < best.length)) {
-            bestScore = score;
-            best = target;
-          }
-        }
-        if (best && bestScore >= Math.max(12, key.length)) {
-          suggestions.set(key, new Set([best]));
-        }
-      }
-      return suggestions;
-    }
-
-    function cachedSoundSuggestions() {
-      if (!state.soundSuggestionsCache) {
-        state.soundSuggestionsCache = soundSuggestions();
-      }
-      return state.soundSuggestionsCache;
-    }
-
     function suggestionFor(key) {
       const targets = new Set(currentSimpleMapping().target || []);
       if (state.simpleSection === 'items' || state.simpleSection === 'blocks') {
         const matches = [...(blockstateTargetSuggestions().get(key) || [])].filter(match => targets.has(match));
         return matches.length === 1 ? matches[0] : '';
-      }
-      if (state.simpleSection === 'sounds') {
-        const matches = cachedSoundSuggestions().get(key);
-        return matches ? [...matches][0] : '';
       }
       return '';
     }
@@ -965,13 +1292,14 @@
     function updateTabBadges() {
       let simpleCount = 0;
       for (const [section, mapping] of Object.entries(state.simpleMappings)) {
-        if (warnsOnMissing(section)) simpleCount += missingEntries(mapping).length;
+        if (section !== 'sounds' && warnsOnMissing(section)) simpleCount += missingEntries(mapping).length;
       }
       let nameCount = 0;
       for (const mapping of Object.values(state.nameMappings)) {
         nameCount += missingEntries(mapping).length;
       }
       setTabBadge('blockstates', 'Blockstates', unresolvedDiffBlocks().length);
+      setTabBadge('sounds', 'Sounds', soundMapper.missingCount());
       setTabBadge('simple', 'Mappings', simpleCount);
       setTabBadge('names', 'Names', nameCount);
     }
@@ -1176,6 +1504,7 @@
     }
 
     function generatePreview() {
+      if (state.activeTab === 'sounds') return soundMapper.generatePreview();
       if (state.activeTab === 'simple') return generateSimplePreview();
       if (state.activeTab === 'names') return generateNamePreview();
       return generateBlockstatePreview();
@@ -1255,8 +1584,97 @@
       return entries;
     }
 
+    function stagedFor(section) {
+      let map = state.stagedEntries.get(section);
+      if (!map) {
+        map = new Map();
+        state.stagedEntries.set(section, map);
+      }
+      return map;
+    }
+
+    function totalStagedCount() {
+      let total = 0;
+      for (const map of state.stagedEntries.values()) {
+        total += map.size;
+      }
+      return total;
+    }
+
+    function hasStagedEntries() {
+      return totalStagedCount() > 0;
+    }
+
+    function confirmDiscardStaged() {
+      const count = totalStagedCount();
+      if (count === 0) return true;
+      return window.confirm('Discard ' + count + ' staged preview ' + (count === 1 ? 'change' : 'changes') + ' and switch version mapping?');
+    }
+
+    function stageEntries(section, entries) {
+      const staged = stagedFor(section);
+      for (const [key, value] of Object.entries(entries)) {
+        staged.set(key, value);
+      }
+      if (section === 'sounds') soundMapper.invalidateHints();
+    }
+
+    function unstageKey(section, key) {
+      if (!key) return;
+      const staged = stagedFor(section);
+      if (staged.delete(key) && section === 'sounds') {
+        soundMapper.invalidateHints();
+      }
+    }
+
+    function clearStagedEntries(section = null) {
+      if (section === null) {
+        state.stagedEntries.clear();
+      } else {
+        stagedFor(section).clear();
+      }
+      soundMapper.invalidateHints();
+    }
+
+    function syncStagedPreview(section) {
+      const entries = Object.fromEntries(stagedFor(section));
+      const count = Object.keys(entries).length;
+      state.previewEntries = entries;
+      state.previewItemEntries = {};
+      $('preview').textContent = JSON.stringify(entries, null, 2);
+      $('previewCount').textContent = count ? count + ' staged' : '';
+      $('clearPreviewButton').classList.remove('hidden');
+      $('clearPreviewButton').disabled = count === 0;
+    }
+
     function renderPreview() {
       status.className = 'status';
+      if (state.activeTab === 'sounds') {
+        try {
+          const generated = generatePreview();
+          for (const [key, value] of Object.entries(generated)) {
+            const saved = soundMapper.savedValue(key);
+            if (saved && value === saved) {
+              unstageKey('sounds', key);
+            } else {
+              stageEntries('sounds', { [key]: value });
+            }
+          }
+          syncStagedPreview('sounds');
+          status.textContent = Object.keys(state.previewEntries).length ? 'Staged in preview' : 'Matches saved diff';
+          status.classList.add('ok');
+          soundMapper.renderDiffList();
+          soundMapper.renderEditor();
+        } catch (error) {
+          syncStagedPreview('sounds');
+          status.textContent = error.message;
+          status.classList.add('error');
+        }
+        return;
+      }
+
+      $('clearPreviewButton').classList.add('hidden');
+      $('clearPreviewButton').disabled = true;
       try {
         state.previewEntries = generatePreview();
         state.previewItemEntries = generateItemPreview();
@@ -1283,6 +1701,8 @@
       state.previewItemEntries = {};
       $('preview').textContent = '{}';
       $('previewCount').textContent = '';
+      $('clearPreviewButton').classList.add('hidden');
+      $('clearPreviewButton').disabled = true;
     }
 
     function currentPair() {
@@ -1319,7 +1739,7 @@
     }
 
     function renderSimpleControls() {
-      const sections = Object.keys(state.simpleMappings);
+      const sections = Object.keys(state.simpleMappings).filter(section => section !== 'sounds');
       if (!sections.includes(state.simpleSection)) {
         state.simpleSection = sections[0] || '';
       }
@@ -1393,16 +1813,37 @@
       ).join('');
     }
 
+    function activeSourceKey() {
+      if (state.activeTab === 'sounds') return $('soundSource').value.trim();
+      if (state.activeTab === 'simple') return $('simpleSource').value.trim();
+      if (state.activeTab === 'names') return $('nameKey').value.trim();
+      return sourceBlock.value.trim();
+    }
+
+    function syncSelectedDiffEntry(key = activeSourceKey()) {
+      for (const el of $('diffList').querySelectorAll('.entry')) {
+        const entryKey = el.dataset.block || el.dataset.soundKey || el.dataset.simpleKey || el.dataset.nameKey || '';
+        const selected = Boolean(key) && entryKey === key;
+        el.classList.toggle('selected', selected);
+        if (selected) el.setAttribute('aria-current', 'true');
+        else el.removeAttribute('aria-current');
+      }
+    }
+
     function renderDiffList() {
-      if (state.activeTab === 'simple') {
+      const list = $('diffList');
+      const scrollTop = list.scrollTop;
+      if (state.activeTab === 'sounds') {
+        soundMapper.renderDiffList();
+      } else if (state.activeTab === 'simple') {
         renderSimpleDiffList();
-        return;
-      }
-      if (state.activeTab === 'names') {
+      } else if (state.activeTab === 'names') {
         renderNameDiffList();
-        return;
+      } else {
+        renderBlockstateDiffList();
       }
-      renderBlockstateDiffList();
+      list.scrollTop = scrollTop;
+      syncSelectedDiffEntry();
     }
 
     function renderBlockstateDiffList() {
@@ -1440,6 +1881,7 @@
           renderRuleProperties();
           autoSelectMode();
           refreshItemMapRow();
+          syncSelectedDiffEntry(entry.dataset.block);
         });
       });
     }
@@ -1449,10 +1891,8 @@
       const q = $('search').value.trim().toLowerCase();
       const warnMissing = warnsOnMissing(state.simpleSection);
       const fromBlockstates = state.simpleSection === 'items' || state.simpleSection === 'blocks';
-      const suggestions = fromBlockstates ? blockstateTargetSuggestions()
-        : state.simpleSection === 'sounds' ? cachedSoundSuggestions()
-        : null;
-      const suggestionLabel = fromBlockstates ? ' · blockstates → ' : ' · similar: ';
+      const suggestions = fromBlockstates ? blockstateTargetSuggestions() : null;
+      const suggestionLabel = ' · blockstates → ';
       const targetKeys = new Set(mapping.target || []);
       const entries = (mapping.entries || [])
         .filter(entry => !q || entry.key.toLowerCase().includes(q) || entry.value.toLowerCase().includes(q))
@@ -1477,6 +1917,7 @@
         entry.addEventListener('click', () => {
           $('simpleSource').value = entry.dataset.simpleKey;
           $('simpleTarget').value = entry.dataset.simpleValue || entry.dataset.suggestion || '';
+          syncSelectedDiffEntry(entry.dataset.simpleKey);
         });
       });
 
@@ -1507,6 +1948,7 @@
         entry.addEventListener('click', () => {
           $('nameKey').value = entry.dataset.nameKey;
           $('nameValue').value = entry.dataset.nameValue;
+          syncSelectedDiffEntry(entry.dataset.nameKey);
         });
       });
     }
@@ -1695,6 +2137,7 @@
     }
 
     function activeSection() {
+      if (state.activeTab === 'sounds') return 'sounds';
       if (state.activeTab === 'simple') return state.simpleSection;
       if (state.activeTab === 'names') return nameSection.value;
       return 'blockstates';
@@ -1705,12 +2148,22 @@
         button.classList.toggle('active', button.dataset.tab === state.activeTab);
       });
       $('blockRule').classList.toggle('hidden', state.activeTab !== 'blockstates');
+      $('soundRule').classList.toggle('hidden', state.activeTab !== 'sounds');
       $('simpleRule').classList.toggle('hidden', state.activeTab !== 'simple');
       $('nameRule').classList.toggle('hidden', state.activeTab !== 'names');
+      $('soundControls').classList.toggle('hidden', state.activeTab !== 'sounds');
+      $('soundAssetDetails').classList.toggle('hidden', state.activeTab !== 'sounds');
       $('simpleControls').classList.toggle('hidden', state.activeTab !== 'simple');
       $('nameControls').classList.toggle('hidden', state.activeTab !== 'names');
-      clearPreview();
+      if (state.activeTab === 'sounds') {
+        syncStagedPreview('sounds');
+      } else {
+        clearPreview();
+      }
       renderDiffList();
+      if (state.activeTab === 'sounds') {
+        soundMapper.onTabEnter();
+      }
     }
 
     function escapeHtml(value) {
@@ -1732,6 +2185,7 @@
         if (Object.keys(state.previewEntries).length === 0) return;
       }
       const appliedKey = state.activeTab === 'blockstates' ? sourceBlock.value.trim()
+        : state.activeTab === 'sounds' ? $('soundSource').value.trim()
         : state.activeTab === 'simple' ? $('simpleSource').value.trim()
         : $('nameKey').value.trim();
       const undoGroup = 'apply-' + Date.now() + '-' + Math.random().toString(36).slice(2);
@@ -1787,6 +2241,9 @@
       clearErrorDetails();
       status.textContent = 'Wrote ' + body.written + ', skipped ' + body.skipped + ', removed ' + body.removed + itemSummary + ' · ' + body.path;
       status.classList.add('ok');
+      if (state.activeTab === 'sounds') {
+        clearStagedEntries('sounds');
+      }
       await load();
       advanceToNextUnresolved(appliedKey);
       await refreshPairs();
@@ -1804,6 +2261,7 @@
 
       status.textContent = 'Undid last apply · ' + body.restored.join(', ');
       status.classList.add('ok');
+      clearStagedEntries();
       await load();
       await refreshPairs();
     }
@@ -1840,6 +2298,12 @@
         renderRuleProperties();
         autoSelectMode();
         refreshItemMapRow();
+        syncSelectedDiffEntry(nextBlock);
+        return;
+      }
+
+      if (state.activeTab === 'sounds') {
+        soundMapper.advanceToNextUnresolved(afterKey);
         return;
       }
 
@@ -1855,6 +2319,7 @@
         $('nameKey').value = nextKey;
         $('nameValue').value = '';
       }
+      syncSelectedDiffEntry(nextKey);
     }
 
     async function regenerateNbt() {
@@ -1922,14 +2387,19 @@
     }
 
     function clearRule() {
+      if (state.activeTab === 'sounds') {
+        soundMapper.clearRule();
+        return;
+      }
+
       targetBlock.value = '';
       $('simpleSource').value = '';
       $('simpleTarget').value = '';
       $('nameKey').value = '';
       $('nameValue').value = '';
       clearTransformRules();
-      document.querySelectorAll('input[type=checkbox]').forEach(input => {
-        if (input.id !== 'overwrite') input.checked = false;
+      document.querySelectorAll('#blockRule input[type=checkbox]').forEach(input => {
+        input.checked = false;
       });
       renderRuleProperties();
       refreshItemMapRow();
@@ -1947,6 +2417,7 @@
     }
 
     async function load() {
+      const previousPair = state.from && state.to ? pairKey({ from: state.from, to: state.to }) : '';
       const pair = currentPair();
       const params = new URLSearchParams(pair);
       const response = await fetch('/api/state?' + params.toString());
@@ -1954,6 +2425,11 @@
       if (!response.ok) throw new Error(body.error || 'Failed to load mapping state');
       state.from = body.from;
       state.to = body.to;
+      const pairChanged = Boolean(previousPair && previousPair !== pairKey({ from: state.from, to: state.to }));
+      if (pairChanged) {
+        clearStagedEntries();
+      }
+      soundMapper.onPairChanged(pairChanged);
       state.sourceStates = body.sourceStates;
       state.targetStates = body.targetStates;
       state.sourceStatesByBlock = blockStateIndex(state.sourceStates);
@@ -1973,15 +2449,19 @@
       $('simpleTarget').value = '';
       $('nameKey').value = '';
       $('nameValue').value = '';
-      clearPreview();
+      if (state.activeTab === 'sounds') {
+        syncStagedPreview('sounds');
+      } else {
+        clearPreview();
+      }
       renderBlockLists();
       renderSimpleControls();
       renderNameControls();
+      soundMapper.renderDatalists();
       renderDiffList();
       renderRuleProperties();
       $('itemTargetKeys').innerHTML = optionHtml((itemsMapping() || {}).target || []);
       refreshItemMapRow();
-      state.soundSuggestionsCache = null;
       $('familySourceBases').innerHTML = optionHtml(familyBases(unresolvedDiffBlocks()));
       $('familyTargetBases').innerHTML = optionHtml(familyBases(state.targetBlocks));
       renderFamilyMembers();
@@ -1991,6 +2471,23 @@
       renderTab();
     }
 
+    const soundMapper = window.createSoundMapper({
+      state,
+      $,
+      escapeHtml,
+      optionHtml,
+      pairKey,
+      status,
+      showError,
+      renderPreview,
+      nextUnresolvedKey,
+      stagedFor,
+      unstageKey,
+      clearStagedEntries,
+      syncStagedPreview,
+      syncSelectedDiffEntry
+    });
+
     $('search').addEventListener('input', renderDiffList);
     sourceBlock.addEventListener('input', () => {
       clearTransformRules();
@@ -1998,6 +2495,13 @@
       renderRuleProperties();
       autoSelectMode();
       refreshItemMapRow();
+      syncSelectedDiffEntry(sourceBlock.value.trim());
+    });
+    $('simpleSource').addEventListener('input', () => {
+      syncSelectedDiffEntry($('simpleSource').value.trim());
+    });
+    $('nameKey').addEventListener('input', () => {
+      syncSelectedDiffEntry($('nameKey').value.trim());
     });
     targetBlock.addEventListener('input', () => {
       renderTransformDatalists();
@@ -2024,13 +2528,30 @@
     document.querySelectorAll('.tab-button').forEach(button => {
       button.addEventListener('click', () => {
         state.activeTab = button.dataset.tab;
+        status.className = 'status';
+        status.textContent = '';
         renderTab();
       });
     });
-    $('mappingPair').addEventListener('change', () => load().catch(showError));
+    $('mappingPair').addEventListener('change', () => {
+      const next = currentPair();
+      if (state.from && state.to && pairKey(next) !== pairKey({ from: state.from, to: state.to }) && !confirmDiscardStaged()) {
+        $('mappingPair').value = pairKey({ from: state.from, to: state.to });
+        return;
+      }
+      load().catch(showError);
+    });
     $('showBackwards').addEventListener('change', () => {
+      const showBackwards = $('showBackwards').checked;
+      const activeKey = state.from && state.to ? pairKey({ from: state.from, to: state.to }) : '';
+      const remaining = state.mappingPairs.filter(pair => showBackwards || !pair.backwards);
+      if (activeKey && !remaining.some(pair => pairKey(pair) === activeKey) && !confirmDiscardStaged()) {
+        $('showBackwards').checked = !showBackwards;
+        return;
+      }
       const pair = currentPair();
       renderMappingPairs(pair.from, pair.to);
+      $('mappingPairStatus').textContent = remaining.length + (showBackwards ? ' version mappings shown' : ' forward version mappings shown');
       load().catch(showError);
     });
     $('regenerateNbtButton').addEventListener('click', regenerateNbt);
@@ -2048,17 +2569,37 @@
     $('errorClose').addEventListener('click', clearErrorDetails);
     $('suggestAllButton').addEventListener('click', previewAllSuggestions);
     $('undoButton').addEventListener('click', () => undoLastApply().catch(showError));
+    $('clearPreviewButton').addEventListener('click', () => {
+      soundMapper.clearAllStaged();
+    });
+
+    window.addEventListener('beforeunload', event => {
+      if (!hasStagedEntries()) return;
+      event.preventDefault();
+      event.returnValue = '';
+    });
 
     document.addEventListener('keydown', event => {
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      const typing = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+      if (state.activeTab === 'sounds' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        if (soundMapper.handleKeydown(event)) return;
+      }
       if (event.key !== 'Enter') return;
       if (event.ctrlKey || event.metaKey) {
         event.preventDefault();
         applyPreview().catch(showError);
         return;
       }
-      if (event.target instanceof HTMLInputElement && event.target.closest('#blockRule, #simpleRule, #nameRule')) {
-        event.preventDefault();
-        renderPreview();
+      if (event.target instanceof HTMLInputElement) {
+        if (state.activeTab === 'sounds' && soundMapper.handleEnter(event.target)) {
+          event.preventDefault();
+          return;
+        }
+        if (event.target.closest('#blockRule, #simpleRule, #nameRule')) {
+          event.preventDefault();
+          renderPreview();
+        }
       }
     });
 
