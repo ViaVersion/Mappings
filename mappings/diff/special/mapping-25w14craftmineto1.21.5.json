@@ -132,5 +132,8 @@
     "sky": "",
     "trophy/type": "",
     "mob_trophy/type": ""
+  },
+  "mob_effects": {
+    "shazboots": ""
   }
 }
