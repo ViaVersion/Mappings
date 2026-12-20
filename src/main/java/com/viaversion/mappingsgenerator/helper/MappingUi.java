@@ -49,7 +49,7 @@ import static com.viaversion.mappingsgenerator.MappingsOptimizer.OUTPUT_IDENTIFI
  */
 public final class MappingUi {
 
-    private static final String INDEX_RESOURCE = "/com/viaversion/mappingsgenerator/helper/mapping-ui.html";
+    private static final String RESOURCE_BASE = "/com/viaversion/mappingsgenerator/helper/";
     private static final String[] SIMPLE_SECTIONS = {
         "blocks",
         "items",
@@ -80,6 +80,7 @@ public final class MappingUi {
     private final Map<String, JsonObject> mappingCache = new HashMap<>();
     private final Map<String, JsonArray> blockStateCache = new HashMap<>();
     private final Deque<UndoEntry> undoHistory = new ArrayDeque<>();
+    private final SoundAssetLoader soundAssetLoader = new SoundAssetLoader();
 
     private MappingUi(final String defaultFrom, final String defaultTo) {
         this.defaultFrom = defaultFrom;
@@ -97,6 +98,7 @@ public final class MappingUi {
     private void start(final int port) throws IOException {
         final HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
         server.createContext("/", safe(this::handleIndex));
+        server.createContext("/sound-mapper.js", safe(this::handleSoundMapperJs));
         server.createContext("/api/versions", safe(this::handleVersions));
         server.createContext("/api/state", safe(this::handleState));
         server.createContext("/api/apply", safe(this::handleApply));
@@ -104,6 +106,9 @@ public final class MappingUi {
         server.createContext("/api/regenerate-nbt", safe(this::handleRegenerateNbt));
         server.createContext("/api/move-current-output", safe(this::handleMoveCurrentOutput));
         server.createContext("/api/move-identifiers", safe(this::handleMoveIdentifiers));
+        server.createContext("/api/sounds/metadata", safe(this::handleSoundMetadata));
+        server.createContext("/api/sounds/subtitles", safe(this::handleSoundSubtitles));
+        server.createContext("/api/sounds/audio", safe(this::handleSoundAudio));
         server.start();
         System.out.println("UI running at: http://127.0.0.1:" + port + "/");
     }
@@ -142,7 +147,14 @@ public final class MappingUi {
         if (!method(exchange, RequestMethod.GET)) {
             return;
         }
-        send(exchange, 200, "text/html", index());
+        send(exchange, 200, "text/html", resource("mapping-ui.html"));
+    }
+
+    private void handleSoundMapperJs(final HttpExchange exchange) throws IOException {
+        if (!method(exchange, RequestMethod.GET)) {
+            return;
+        }
+        send(exchange, 200, "text/javascript", resource("sound-mapper.js"));
     }
 
     private void handleVersions(final HttpExchange exchange) throws IOException {
@@ -253,6 +265,63 @@ public final class MappingUi {
             copied.add(target.toString());
         }
         return new CopyResult(copied, missing);
+    }
+
+    private void handleSoundMetadata(final HttpExchange exchange) throws IOException {
+        if (!method(exchange, RequestMethod.GET)) {
+            return;
+        }
+
+        final Map<String, String> query = query(exchange);
+        final VersionPair pair = pair(query.get("from"), query.get("to"));
+        final JsonObject response = soundAssetLoader.loadPair(
+            pair.from(),
+            pair.to(),
+            query.get("fromAsset"),
+            query.get("toAsset")
+        );
+        send(exchange, 200, "application/json", GsonUtil.GSON.toJson(response));
+    }
+
+    private void handleSoundSubtitles(final HttpExchange exchange) throws IOException {
+        if (!method(exchange, RequestMethod.GET)) {
+            return;
+        }
+
+        final String version = query(exchange).get("version");
+        if (version == null || version.isBlank()) {
+            send(exchange, 400, "application/json", "{\"error\":\"Missing version\"}");
+            return;
+        }
+
+        final JsonObject subtitles = new JsonObject();
+        for (final Map.Entry<String, String> entry : soundAssetLoader.loadSubtitles(version.trim()).entrySet()) {
+            subtitles.addProperty(entry.getKey(), entry.getValue());
+        }
+        final JsonObject response = new JsonObject();
+        response.addProperty("version", version.trim());
+        response.add("subtitles", subtitles);
+        send(exchange, 200, "application/json", GsonUtil.GSON.toJson(response));
+    }
+
+    private void handleSoundAudio(final HttpExchange exchange) throws IOException {
+        if (!method(exchange, RequestMethod.GET)) {
+            return;
+        }
+
+        final String hash = query(exchange).get("hash");
+        final byte[] audio;
+        try {
+            audio = soundAssetLoader.loadAudioBytes(hash);
+        } catch (final IllegalArgumentException e) {
+            send(exchange, 400, "application/json", "{\"error\":\"Invalid sound hash\"}");
+            return;
+        }
+        if (audio == null) {
+            send(exchange, 404, "application/json", "{\"error\":\"Sound asset not found\"}");
+            return;
+        }
+        sendBytes(exchange, 200, "audio/ogg", audio, "public, max-age=31536000, immutable");
     }
 
     private static void sendCopyResult(final HttpExchange exchange, final CopyResult result) throws IOException {
@@ -871,10 +940,11 @@ public final class MappingUi {
         return object;
     }
 
-    private static String index() throws IOException {
-        try (final InputStream stream = MappingUi.class.getResourceAsStream(INDEX_RESOURCE)) {
+    private static String resource(final String name) throws IOException {
+        final String path = RESOURCE_BASE + name;
+        try (final InputStream stream = MappingUi.class.getResourceAsStream(path)) {
             if (stream == null) {
-                throw new IOException("Missing resource " + INDEX_RESOURCE);
+                throw new IOException("Missing resource " + path);
             }
             return new String(stream.readAllBytes(), StandardCharsets.UTF_8);
         }
@@ -883,6 +953,23 @@ public final class MappingUi {
     private static void send(final HttpExchange exchange, final int status, final String contentType, final String body) throws IOException {
         final byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
         exchange.getResponseHeaders().set("Content-Type", contentType + "; charset=utf-8");
+        exchange.sendResponseHeaders(status, bytes.length);
+        try (final OutputStream outputStream = exchange.getResponseBody()) {
+            outputStream.write(bytes);
+        }
+    }
+
+    private static void sendBytes(
+        final HttpExchange exchange,
+        final int status,
+        final String contentType,
+        final byte[] bytes,
+        final String cacheControl
+    ) throws IOException {
+        exchange.getResponseHeaders().set("Content-Type", contentType);
+        if (cacheControl != null) {
+            exchange.getResponseHeaders().set("Cache-Control", cacheControl);
+        }
         exchange.sendResponseHeaders(status, bytes.length);
         try (final OutputStream outputStream = exchange.getResponseBody()) {
             outputStream.write(bytes);
